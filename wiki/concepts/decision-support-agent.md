@@ -5,7 +5,7 @@ tags: [decision-support, ai-agent, kpi, semantic-mcp, kpi-driver-lever, decision
 type: concept
 status: active
 source: n/a
-related: ["[[semantic-layer]]", "[[heartcount]]", "[[cube]]", "[[2026-05-10-heartcount-decision-agent-semantic-mcp]]"]
+related: ["[[semantic-layer]]", "[[heartcount]]", "[[cube]]", "[[agentic-ai]]", "[[2026-05-10-heartcount-decision-agent-semantic-mcp]]", "[[2026-05-14-cpu-resurgence-agentic-ai-inference]]"]
 ---
 
 # 의사결정 지원 AI 에이전트 (Decision Support Agent)

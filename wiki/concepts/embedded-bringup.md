@@ -5,7 +5,7 @@ tags: [embedded, bringup, hardware, soc, arm, bootloader, driver]
 type: concept
 status: active
 source: n/a
-related: ["[[on-device-ai]]", "[[mipi-d-phy]]", "[[hardware-in-the-loop-simulation]]", "[[2026-05-09-embedded-bringup-process]]", "[[2026-05-09-mipi-d-phy-basics]]", "[[2026-05-09-sdv-hil-verification-pipeline]]"]
+related: ["[[embedded-platform]]", "[[on-device-ai]]", "[[mipi-d-phy]]", "[[hardware-in-the-loop-simulation]]", "[[shift-left-development]]", "[[risc-v]]", "[[infineon]]", "[[secure-boot]]", "[[tee-trusted-execution-environment]]", "[[2026-05-09-embedded-bringup-process]]", "[[2026-05-09-mipi-d-phy-basics]]", "[[2026-05-09-sdv-hil-verification-pipeline]]", "[[2026-05-14-infineon-risc-v-shift-left-sdv]]", "[[2026-05-21-embedded-platform-cpu]]", "[[2026-05-22-jetson-linux-secure-boot]]"]
 ---
 
 # 임베디드 보드 브링업
@@ -25,7 +25,7 @@ related: ["[[on-device-ai]]", "[[mipi-d-phy]]", "[[hardware-in-the-loop-simulati
 5. **고객사/엔드유저 납품**
 6. **유지 보수**
 
-대다수의 개발자가 "프로젝트의 첫 단계는 브링업"이라고 오해하지만, **실질적인 첫 단계는 1단계의 부품 산정**이다. 이 단계에서의 검토 부실이 브링업 단계의 고통으로 그대로 전이된다.
+대다수의 개발자가 "프로젝트의 첫 단계는 브링업"이라고 오해하지만, **실질적인 첫 단계는 1단계의 부품 산정**이다. 이 단계에서의 검토 부실이 브링업 단계의 고통으로 그대로 전이된다. 1단계의 의사결정 프레임(임베디드 플랫폼 = HW + SW + Tool, CPU = Core + Peripheral, MPU vs MCU, SW 선택 기준)은 별도 페이지 [[embedded-platform]]에서 다룬다.
 
 ## 1단계: 부품 산정 — 브링업의 운명을 결정하는 단계
 
@@ -77,10 +77,16 @@ related: ["[[on-device-ai]]", "[[mipi-d-phy]]", "[[hardware-in-the-loop-simulati
 
 ## 다른 영역과의 연결
 
+- **[[embedded-platform]]** — 본 페이지의 1단계 "부품 산정"이 가리키는 의사결정 프레임을 별도 페이지로 분리. **무엇을 보고 무엇을 고르는가**(플랫폼 3구성요소·CPU Core/Peripheral·MPU vs MCU·SW 선택 기준)는 그쪽, **고른 뒤 부팅을 살리는 일**은 본 페이지. 두 페이지가 시간축으로 직전·직후로 맞물린다.
 - **[[on-device-ai]]** — 온디바이스 AI는 결국 임베디드 보드 위에서 모델을 돌리는 일이다. [[on-device-ai]] 페이지의 "시스템 소프트웨어 포팅"은 **브링업이 끝난 보드를 전제로** 한다. 즉 브링업은 온디바이스 AI 스택의 최하층 인프라.
 - **[[mipi-d-phy]]** — 카메라(CSI-2)·디스플레이(DSI)는 브링업에서 가장 자주 손대는 고속 인터페이스 군. 데이터 레인 수·레인 매핑·LP/HS 타이밍·전원 시퀀스가 부품 산정 단계의 데이터시트 리뷰 항목이며, MIPI D-PHY의 30 cm 거리 제약은 보드 레이아웃 결정에 직접 영향.
 - **[[hardware-in-the-loop-simulation]]** — 6단계 중 후반의 3단계(SW 안정성)·4단계(인증 테스트)를 자동차 도메인에서 산업 규모로 자동화한 형태. 본 페이지가 1·2단계의 디테일을 다룬다면, HIL 페이지는 같은 사이클의 후반부가 어떻게 24시간 CI/CD로 굳어지는지를 보여 준다.
+- **[[shift-left-development]]** — 시프트-레프트 방법론은 본 페이지의 2단계 작업 상당량을 **실리콘이 없는 시점**으로 앞당긴다. 부트·기본 드라이버·성능 프로파일링 마일스톤을 가상 프로토타입에서 미리 끝낸 뒤, 실 하드웨어가 나오면 끝부분만 마무리하는 형태로 재배치 — 본 페이지가 보고한 **첫 부팅 성공률 < 10%** 문제를 가상 환경에서 미리 해소하려는 시도. ARM 기반 기술 흐름은 [[risc-v|RISC-V]] 도메인으로도 동형 이식되며 ([[2026-05-14-infineon-risc-v-shift-left-sdv]]), 인피니언 DRIVECORE 번들이 그 도구함의 한 예.
+- **[[secure-boot]]** — 본 페이지 2단계의 각 전이(Reset 벡터 → 부트로더 → 커널 → 유저 공간)에 **검증 단이 얹히는 보안 확장**. 본 페이지가 "부팅을 살리는 일"이라면 [[secure-boot]]는 "부팅을 신뢰할 수 있게 잠그는 일". 1단계 부품 산정 단계에서 PKC/SBK/취소 정책·퓨즈 종속성 순서를 미리 정해 두지 않으면 사후 운영이 까다로워진다(잘못된 퓨즈 순서로 장치 brick 사고). [[tee-trusted-execution-environment]]/[[op-tee]]는 부트로더 → UEFI 전이 직후 부팅 체인의 사이드라인으로 가동되어 런타임까지 보안을 연장 ([[2026-05-22-jetson-linux-secure-boot]]).
 
 ## 출처
 
 - [[2026-05-09-embedded-bringup-process]] — Austin Kim, "[취준생] 임베디드 프로젝트 개발 과정 - 브링업이란" (네이버 블로그, 2020-05-05).
+- [[2026-05-14-infineon-risc-v-shift-left-sdv]] — e4ds 배종인 기자, 인피니언 RISC-V 도입 + 시프트-레프트 보도. 본 페이지 작업의 시간축 재배치 사례.
+- [[2026-05-21-embedded-platform-cpu]] — devsophia, 「01 임베디드 플랫폼 : CPU」. 1단계 부품 산정의 의사결정 프레임 출처.
+- [[2026-05-22-jetson-linux-secure-boot]] — NVIDIA Jetson Linux Developer Guide r38.4 "Secure Boot". 본 페이지 2단계의 보안 측 확장 출처.

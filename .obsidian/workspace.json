@@ -1,0 +1,232 @@
+{
+  "main": {
+    "id": "53df6eef67a7d890",
+    "type": "split",
+    "children": [
+      {
+        "id": "b435c0243ae6ccf0",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d56ce4ff1e2a865e",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "새 탭"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "cd6308d435ae1bfd",
+    "type": "split",
+    "children": [
+      {
+        "id": "bc8a120304a527c1",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "5526b60d0af5dd5f",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "파일 탐색기"
+            }
+          },
+          {
+            "id": "3cd46653e09ebb2d",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "검색"
+            }
+          },
+          {
+            "id": "cba7e2c3167e7ecb",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "북마크"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "deadfc2b9007056e",
+    "type": "split",
+    "children": [
+      {
+        "id": "9bf12ea789aec20a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "bf5340108fb66d59",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "wiki/concepts/secure-boot.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "secure-boot 의 백링크"
+            }
+          },
+          {
+            "id": "8ba325faf470a605",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "concepts/automotive-audio-bus.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "automotive-audio-bus 의 나가는 링크"
+            }
+          },
+          {
+            "id": "3d84f1825f692323",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "태그"
+            }
+          },
+          {
+            "id": "27dca154b0e1e852",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "모든 속성"
+            }
+          },
+          {
+            "id": "97da1a0c6230eb2a",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "concepts/automotive-audio-bus.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "automotive-audio-bus 의 개요"
+            }
+          },
+          {
+            "id": "54ff7d60390d7948",
+            "type": "leaf",
+            "state": {
+              "type": "git-view",
+              "state": {},
+              "icon": "git-pull-request",
+              "title": "Source Control"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:빠른 전환기 열기": false,
+      "graph:그래프 뷰 열기": false,
+      "canvas:새 캔버스 만들기": false,
+      "daily-notes:오늘의 일일 노트 열기": false,
+      "templates:템플릿 삽입": false,
+      "command-palette:명령어 팔레트 열기": false,
+      "bases:새 베이스 생성하기": false,
+      "obsidian-git:Open Git source control": false
+    }
+  },
+  "active": "5526b60d0af5dd5f",
+  "lastOpenFiles": [
+    "wiki/concepts/secure-boot.md",
+    "wiki/concepts/tee-trusted-execution-environment.md",
+    "wiki/concepts/embedded-platform.md",
+    "wiki/concepts/simulation-based-learning.md",
+    "raw/보안 부팅 — NVIDIA Jetson Linux 개발자 가이드.md",
+    "wiki/logs/log.md.tmp.1799582.3c3ca9c44141",
+    "wiki/index.md.tmp.1799582.ba3f597a24bf",
+    "wiki/index.md.tmp.1799582.73d7ee109a3c",
+    "wiki/index.md.tmp.1799582.2a55686ae489",
+    "wiki/references/nvidia.md.tmp.1799582.0ae6d541860c",
+    "wiki/references/nvidia.md.tmp.1799582.458332aa6ec3",
+    "wiki/concepts/embedded-bringup.md.tmp.1799582.68c364381473",
+    "wiki/concepts/embedded-bringup.md.tmp.1799582.7e13fa1752a4",
+    "wiki/concepts/embedded-bringup.md.tmp.1799582.91aa7f066e0f",
+    "wiki/references/op-tee.md.tmp.1799582.cbb89ff763cf",
+    "wiki/ingests/2026-05-22-jetson-linux-secure-boot.md",
+    "wiki/references/op-tee.md",
+    "wiki/ingests/2026-05-22-op-tee.md",
+    "raw/OP-TEE.md",
+    "wiki/concepts/platform.md",
+    "wiki/ingests/2026-05-21-platform-meaning-types.md",
+    "raw/개발자의 삶 - 플랫폼이란.md",
+    "CLAUDE.md",
+    "wiki/references/texas-instruments.md",
+    "wiki/references/stmicroelectronics.md",
+    "wiki/references/nvidia.md",
+    "wiki/references/netapp.md",
+    "wiki/references/national-instruments.md",
+    "wiki/references/mobilint.md",
+    "wiki/references/intel.md",
+    "wiki/references/infineon.md",
+    "wiki/references/heartcount.md",
+    "wiki/references/etri.md",
+    "wiki/references/cube.md",
+    "wiki/references/adi.md",
+    "wiki/ingests/2026-05-21-embedded-platform-cpu.md"
+  ]
+}

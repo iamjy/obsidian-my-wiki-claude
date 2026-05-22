@@ -5,7 +5,7 @@ tags: [physical-ai, robotics, embodied-ai]
 type: concept
 status: active
 source: n/a
-related: ["[[simulation-based-learning]]", "[[on-device-ai]]", "[[physical-ai-sensors]]", "[[sensor-architecture]]", "[[world-foundation-model]]", "[[etri]]", "[[nvidia]]", "[[infineon]]", "[[sdv-software-defined-vehicle]]", "[[hardware-in-the-loop-simulation]]", "[[2026-05-09-physical-ai-simulation-on-device]]", "[[2026-05-09-physical-ai-industry-future-1-human-machine-interaction]]", "[[2026-05-09-physical-ai-industry-future-3-sensors]]", "[[2026-05-09-sdv-hil-verification-pipeline]]", "[[2026-05-10-physical-ai-sensors-1-architecture]]"]
+related: ["[[simulation-based-learning]]", "[[on-device-ai]]", "[[physical-ai-sensors]]", "[[sensor-architecture]]", "[[world-foundation-model]]", "[[npu-neural-processing-unit]]", "[[agentic-ai]]", "[[etri]]", "[[nvidia]]", "[[infineon]]", "[[mobilint]]", "[[sdv-software-defined-vehicle]]", "[[hardware-in-the-loop-simulation]]", "[[2026-05-09-physical-ai-simulation-on-device]]", "[[2026-05-09-physical-ai-industry-future-1-human-machine-interaction]]", "[[2026-05-09-physical-ai-industry-future-3-sensors]]", "[[2026-05-09-sdv-hil-verification-pipeline]]", "[[2026-05-10-physical-ai-sensors-1-architecture]]", "[[2026-05-14-mobilint-inference-edge-shift]]", "[[2026-05-14-cpu-resurgence-agentic-ai-inference]]"]
 ---
 
 # 피지컬 AI (Physical AI)
@@ -48,7 +48,7 @@ WEF의 분석 ([[2026-05-09-physical-ai-industry-future-1-human-machine-interact
 1. **응용** — 자율주행, 휴머노이드, 산업 자동화 등 실제 사용 사례.
 2. **시뮬레이션 / 훈련** — 가상 환경에서의 학습. [[simulation-based-learning]], [[world-foundation-model]].
 3. **운영체제** — 로봇/디바이스 OS, 미들웨어.
-4. **엣지 하드웨어** — [[on-device-ai]] 가속기 (예: [[nvidia]] Jetson Thor, 퀄컴 QCS).
+4. **엣지 하드웨어** — [[on-device-ai]] 가속기 (예: [[nvidia]] Jetson Thor, 퀄컴 QCS, [[mobilint]] ARIES/REGULUS 같은 [[npu-neural-processing-unit|NPU]]).
 5. **로봇 하드웨어** — 액추에이터·메커니즘.
 
 ## 인지 코어 — LLM과 VLM
@@ -56,6 +56,8 @@ WEF의 분석 ([[2026-05-09-physical-ai-industry-future-1-human-machine-interact
 피지컬 AI의 두뇌 자리에는 대규모 언어 모델(LLM)과 비전 언어 모델(VLM)이 들어선다. 이들은 단순 챗봇을 넘어 로봇이 인간 언어를 이해하고 시각 정보를 해석하며 복잡 작업을 수행하게 한다 ([[2026-05-09-physical-ai-industry-future-1-human-machine-interaction]]).
 
 주요 학습 방식: 언어 기반 모방학습, 언어 지원 강화학습, 인-컨텍스트 학습(ICL), 단계별 사고(CoT).
+
+LLM/VLM 위에 한 단 더 얹는 흐름이 [[agentic-ai|에이전트 AI]]다 — 로봇이 단일 응답을 내놓는 것이 아니라 '계획 → 도구 선택 → 검증·재시도'의 루프로 일을 완성하는 단계. 모빌린트 신동주 대표가 같은 시점에 "딥러닝 → 생성형 AI → 에이전트 AI" 흐름으로 자리잡고 있다고 정리했고 ([[2026-05-14-mobilint-inference-edge-shift]]), 같은 흐름이 데이터센터 측에서 CPU 재부상을 만들고 있다 ([[2026-05-14-cpu-resurgence-agentic-ai-inference]]).
 
 ## 성패를 가르는 두 축 (ETRI 관점)
 

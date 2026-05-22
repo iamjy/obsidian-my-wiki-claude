@@ -5,7 +5,7 @@ tags: [hil, verification, simulation, automotive, ci-cd, fault-injection, sdv]
 type: concept
 status: active
 source: n/a
-related: ["[[sdv-software-defined-vehicle]]", "[[national-instruments]]", "[[embedded-bringup]]", "[[physical-ai-sensors]]", "[[mipi-d-phy]]", "[[sensor-architecture]]", "[[2026-05-09-sdv-hil-verification-pipeline]]", "[[2026-05-10-physical-ai-sensors-1-architecture]]"]
+related: ["[[sdv-software-defined-vehicle]]", "[[national-instruments]]", "[[embedded-bringup]]", "[[physical-ai-sensors]]", "[[mipi-d-phy]]", "[[sensor-architecture]]", "[[shift-left-development]]", "[[infineon]]", "[[2026-05-09-sdv-hil-verification-pipeline]]", "[[2026-05-10-physical-ai-sensors-1-architecture]]", "[[2026-05-14-infineon-risc-v-shift-left-sdv]]"]
 ---
 
 # HIL (Hardware-in-the-Loop Simulation)
@@ -73,7 +73,19 @@ SDV는 SW가 빈번히 수정되므로, 사람이 테스트 케이스를 수동 
 
 같은 사고가 자동차를 넘어 [[sensor-architecture|휴머노이드/피지컬 AI]]로 이식되고 있다. 인피니언–엔비디아의 협력에서 **가상 환경의 센서·액추에이터 디지털 트윈으로 HW 제작 이전 단계에서 동작·인지 기능을 검증**하는 흐름이 같은 형식이다 ([[2026-05-10-physical-ai-sensors-1-architecture]]). 자동차의 ECU HIL과 휴머노이드의 디지털 트윈 검증은 도메인이 다를 뿐 **"실물 이전에 검증을 마친다"**는 같은 사고를 공유한다.
 
+## 시프트-레프트와의 짝 관계
+
+[[infineon|인피니언]]이 RISC-V MCU 발표와 함께 제시한 [[shift-left-development|시프트-레프트(Shift-Left)]] 방법론 ([[2026-05-14-infineon-risc-v-shift-left-sdv]])은 본 페이지와 **시간축이 보완적**이다.
+
+| 단계 | 도구 | 데이터 원천 |
+|---|---|---|
+| **실리콘 출시 전 (전반)** | 시프트-레프트 — 가상 프로토타입·디지털 트윈 | 시뮬레이션 모델 |
+| **실리콘 출시 후 (후반)** | 본 페이지 — 실전형 HIL + 24시간 CI/CD | **실차 로우 데이터 Direct Injection** |
+
+두 흐름이 만나면 SDV의 개발·검증 파이프라인이 **양방향으로 닫힌다** — 가상에서 시작해 실차에서 끝나는 단방향이 아니라, 실차 데이터가 다시 가상 모델을 보정하는 디지털 트윈 진화까지 포함한 폐쇄 루프. 인피니언이 RISC-V 가상 프로토타입을 디지털 트윈으로 발전시키겠다는 로드맵은 이 폐쇄 루프를 의식한 설계.
+
 ## 출처
 
 - [[2026-05-09-sdv-hil-verification-pipeline]] — e4ds 명세환 기자의 SDV 테크 리포트(NI/테크웨이즈 웨비나).
 - [[2026-05-10-physical-ai-sensors-1-architecture]] — 휴머노이드 도메인의 디지털 트윈 검증 사례(인피니언–엔비디아).
+- [[2026-05-14-infineon-risc-v-shift-left-sdv]] — 인피니언 RISC-V + 시프트-레프트. 본 페이지의 후반 검증 흐름과 짝을 이루는 전반 개발 흐름.
